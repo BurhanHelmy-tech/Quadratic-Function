@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Functions - SPM Interactive App</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <h1>Quadratic Functions Math Lab</h1>
+            <nav>
+                <button class="nav-btn active" data-target="graph-section">Interactive Graph</button>
+                <button class="nav-btn" data-target="solver-section">Step-by-Step Solver</button>
+                <button class="nav-btn" data-target="quiz-section">Gamified Quiz</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Interactive Graph Section -->
+        <section id="graph-section" class="app-section active-section">
+            <div class="section-header">
+                <h2>Interactive Parabola Explorer</h2>
+                <p>Adjust the sliders to see how <i>a</i>, <i>b</i>, and <i>c</i> affect the shape and position of 𝑓(x)
+                    = ax² + bx + c.</p>
+            </div>
+            <div class="card-container graph-container">
+                <div class="controls-panel card">
+                    <h3>Equation Parameters</h3>
+                    <div class="equation-display">
+                        𝑓(x) = <span id="display-a">1</span>x² <span id="display-b-sign">+</span> <span
+                            id="display-b">0</span>x <span id="display-c-sign">+</span> <span id="display-c">0</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="slider-a">Coefficient <em>a</em>: <span id="val-a">1</span></label>
+                        <input type="range" id="slider-a" min="-5" max="5" step="0.1" value="1">
+                        <small>Affects width & direction. If a=0, it's not quadratic!</small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="slider-b">Coefficient <em>b</em>: <span id="val-b">0</span></label>
+                        <input type="range" id="slider-b" min="-10" max="10" step="0.5" value="0">
+                        <small>Shifts the axis of symmetry.</small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="slider-c">Constant <em>c</em>: <span id="val-c">0</span></label>
+                        <input type="range" id="slider-c" min="-10" max="10" step="0.5" value="0">
+                        <small>The y-intercept. Translates parabola up or down.</small>
+                    </div>
+
+                    <div class="stats-panel">
+                        <h4>Graph Properties</h4>
+                        <p>Vertex: <span id="prop-vertex">(0, 0)</span></p>
+                        <p>Axis of Symmetry: <span id="prop-axis">x = 0</span></p>
+                        <p>y-intercept: <span id="prop-yint">(0, 0)</span></p>
+                    </div>
+                </div>
+
+                <div class="canvas-panel card">
+                    <canvas id="graphCanvas" width="500" height="500"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solver Section -->
+        <section id="solver-section" class="app-section">
+            <div class="section-header">
+                <h2>Polya's Step-by-Step Solver</h2>
+                <p>Enter your quadratic equation and learn how to find the roots using the 4-step Polya method.</p>
+            </div>
+
+            <div class="card solver-input-card">
+                <h3>Enter Equation: 𝑓(x) = <input type="number" id="input-a" value="1" step="any">x² + <input
+                        type="number" id="input-b" value="-3" step="any">x + <input type="number" id="input-c" value="2"
+                        step="any"> = 0</h3>
+                <button id="solve-btn" class="primary-btn">Solve Now</button>
+            </div>
+
+            <div id="solver-output" class="solver-output hidden">
+                <!-- Step 1 -->
+                <div class="polya-step card">
+                    <div class="step-icon">1</div>
+                    <div class="step-content">
+                        <h3>Understand the Problem</h3>
+                        <p id="solver-step-1">Identify coefficients: a = ?, b = ?, c = ?. We need to find roots
+                            (x-intercepts).</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="polya-step card">
+                    <div class="step-icon">2</div>
+                    <div class="step-content">
+                        <h3>Devise a Plan</h3>
+                        <p>We will use the <strong>Quadratic Formula</strong> to find the roots:</p>
+                        <div class="formula-box">
+                            $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="polya-step card">
+                    <div class="step-icon">3</div>
+                    <div class="step-content">
+                        <h3>Carry out the Plan</h3>
+                        <div id="solver-step-3" class="math-content">
+                            <p>Substitute values...</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="polya-step card">
+                    <div class="step-icon">4</div>
+                    <div class="step-content">
+                        <h3>Look Back</h3>
+                        <div id="solver-step-4">
+                            <p>Verify the roots by sketching or substituting back.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="app-section">
+            <div class="section-header">
+                <h2>Knowledge Check</h2>
+                <p>Test your understanding of quadratic functions!</p>
+            </div>
+
+            <div class="quiz-container card">
+                <div id="quiz-intro" class="quiz-panel active-panel">
+                    <h3>Ready for the challenge?</h3>
+                    <p>There are 5 questions about vertices, axis of symmetry, and coefficients.</p>
+                    <button id="start-quiz-btn" class="primary-btn pulse-btn">Start Quiz</button>
+                </div>
+
+                <div id="quiz-active" class="quiz-panel">
+                    <div class="quiz-header">
+                        <span id="question-counter">Question 1/5</span>
+                        <span id="score-display">Score: 0</span>
+                    </div>
+                    <div class="question-box">
+                        <h3 id="question-text">Loading...</h3>
+                        <div id="options-container" class="options-grid">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </div>
+                    <div id="quiz-feedback" class="feedback-msg"></div>
+                    <button id="next-question-btn" class="secondary-btn hidden">Next Question &rarr;</button>
+                </div>
+
+                <div id="quiz-result" class="quiz-panel">
+                    <h3>Quiz Complete!</h3>
+                    <div class="final-score-circle">
+                        <span id="final-score">0 / 5</span>
+                    </div>
+                    <p id="final-message">Great job!</p>
+                    <button id="restart-quiz-btn" class="primary-btn">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MathJax for rendering math formulas nicely -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- App Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
